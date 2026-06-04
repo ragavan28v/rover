@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+/* Modern Dashboard Styling */
+.mission-control-bg {
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+  position: relative;
+}
+
+.mission-control-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(0, 255, 153, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.crt-monitor {
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-monitor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 153, 0.03) 2px,
+    rgba(0, 255, 153, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(0, 255, 153, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 153, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.scan-line {
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.terminal-text {
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px currentColor;
+  letter-spacing: 0.05em;
+}
+
+.tech-readout {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.data-panel {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 153, 0.3);
+  border-radius: 8px;
+  position: relative;
+}
+
+.data-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 153, 0.5), transparent);
+}
+
+.border-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.border-scan::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 153, 0.4), transparent);
+  animation: border-scan 3s linear infinite;
+}
+
+@keyframes border-scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.component-grid {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  transition: all 0.3s ease;
+}
+
+.component-grid:hover {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(0, 255, 153, 0.5);
+  transform: translateY(-1px);
+}
+
+.mission-critical {
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-critical::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 255, 153, 0.8) 25%,
+    rgba(59, 130, 246, 0.8) 50%,
+    rgba(0, 255, 153, 0.8) 75%,
+    transparent 100%
+  );
+  animation: critical-pulse 2s ease-in-out infinite;
+}
+
+@keyframes critical-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.radar-sweep {
+  animation: radar-sweep 2s linear infinite;
+}
+
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Status Colors */
+.status-ok { color: #10b981; }
+.status-warning { color: #f59e0b; }
+.status-error { color: #ef4444; }
+.status-standby { color: #6b7280; }
+
+/* Glitch Effect for Critical Alerts */
+.glitch {
+  animation: glitch 0.3s linear infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Custom animations */
+
+
+/* Mission Control Enhancements */
+@keyframes scan-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.scan-line {
+  animation: scan-line 3s ease-in-out infinite;
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Glowing borders for mission critical elements */
+.mission-critical {
+  box-shadow:
+    0 0 10px rgba(16, 185, 129, 0.3),
+    inset 0 0 10px rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+/* Holographic effect */
+.holographic {
+  background: linear-gradient(
+    45deg,
+    rgba(16, 185, 129, 0.1) 0%,
+    rgba(59, 130, 246, 0.1) 50%,
+    rgba(16, 185, 129, 0.1) 100%
+  );
+  backdrop-filter: blur(10px);
+}
+
+/* Terminal-style text */
+.terminal-text {
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 5px currentColor;
+}
+
+/* Grid overlay effect */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Modern High-End Dashboard Styling */
+.mission-control-bg {
+  background:
+    radial-gradient(circle at 20% 80%, rgba(139, 69, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 70%),
+    linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+}
+
+/* CRT Monitor Effect */
+.crt-monitor {
+  background:
+    linear-gradient(90deg, transparent 50%, rgba(0, 255, 0, 0.02) 50%),
+    linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9));
+  background-size: 2px 2px, 100% 100%;
+}
+
+/* Modern Glass Card Styling */
+.data-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Modern Status Colors */
+.status-ok {
+  color: #10b981;
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.status-warning {
+  color: #f59e0b;
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.status-error {
+  color: #ef4444;
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.status-standby {
+  color: #94a3b8;
+  text-shadow: 0 0 5px rgba(148, 163, 184, 0.3);
+}
+
+/* Technical readout styling */
+.tech-readout {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+/* Animated border scan */
+@keyframes border-scan {
+  0% { border-color: rgba(0, 255, 0, 0.3); }
+  50% { border-color: rgba(0, 255, 0, 0.8); }
+  100% { border-color: rgba(0, 255, 0, 0.3); }
+}
+
+.border-scan {
+  animation: border-scan 2s ease-in-out infinite;
+}
+
+/* Component status grid */
+.component-grid {
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+/* Modern Power Bars */
+.power-bar {
+  background: linear-gradient(90deg,
+    rgba(16, 185, 129, 0.8) 0%,
+    rgba(245, 158, 11, 0.8) 70%,
+    rgba(239, 68, 68, 0.8) 100%);
+  height: 6px;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Modern Glass Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Modern Gradient Overlays */
+.gradient-overlay {
+  background: linear-gradient(135deg,
+    rgba(139, 69, 255, 0.1) 0%,
+    rgba(59, 130, 246, 0.1) 50%,
+    rgba(236, 72, 153, 0.1) 100%);
+}
